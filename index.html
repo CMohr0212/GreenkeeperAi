@@ -1294,8 +1294,12 @@ html[data-design="klartext"] .ver-k{border-width:2px}
 .al-fenster>.al-fuss,.as-fenster>.as-fuss{flex:0 0 auto;margin-top:0;
   padding:9px var(--rand) calc(9px + env(safe-area-inset-bottom));
   background:var(--fl-karte);border-top:1.5px solid var(--linie-stark)}
-/* 4.0.3: Die Fußleiste im Anlegen wird nach unten gedrückt. */
-#anleg-modal > .al-fuss{margin-top:auto}
+/* 4.0.4: Die Fußleiste im Anlegen steht fest am unteren Bildrand und
+   scrollt nie mit (iPad setzte die klebende Leiste mitten ins Bild).
+   Der Rumpf läuft darunter weiter und hält unten so viel Platz frei,
+   dass der letzte Inhalt über der Leiste steht. */
+#anleg-modal > .al-fuss{position:fixed;left:0;right:0;bottom:0;margin-top:0;z-index:3}
+#anleg-modal > .sekm-rumpf{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .as-fuss button,.al-fuss button,.ut-fuss button{flex:1;min-height:var(--tap);
   border-radius:var(--r-klein);border:1px solid var(--linie);background:transparent;
   color:var(--schrift);font:inherit;cursor:pointer}
@@ -12116,7 +12120,7 @@ const ISSUE_URL  = REPO_URL + '/issues/new';
 
    Die Einträge vor 1.3 sind nachträglich zusammengetragen — die
    frühen Uploads liegen ohne Beschreibung im Verlauf. */
-const FASSUNG = '4.0.3';
+const FASSUNG = '4.0.4';
 /* Unter Mehr stehen nur die letzten zehn Fassungen, alle weiteren im
    CHANGELOG. `sicherung:true` heißt: Diese Fassung löscht alte Daten
    und verlangt vorher eine Sicherung. Der neueste so markierte Eintrag
@@ -12124,6 +12128,21 @@ const FASSUNG = '4.0.3';
    Fassung die Kennung trägt. */
 const CHANGELOG_URL = REPO_URL + '/blob/HEAD/CHANGELOG.md';
 const PATCHNOTES = [
+  {
+    nr: '4.0.4', datum: '2026-11-28', titel: 'Fußleiste und KI-Dienst',
+    kurz: [
+      'Im Anlegen steht die Leiste mit „Weiter“ fest am unteren Bildschirmrand, auch auf dem iPad.',
+      '„API-Schlüssel einfügen“ im Anlegen öffnet den KI-Dienst wieder sichtbar; die App friert dabei nicht mehr ein.'
+    ],
+    neu: [],
+    besser: [
+      'Anlegen: Die Fußleiste mit „Zurück“ und „Weiter“ steht fest am unteren Bildschirmrand und scrollt nie mit.'
+    ],
+    behoben: [
+      '„API-Schlüssel einfügen“ im Anlegen öffnete den KI-Dienst unter dem Anlegen-Fenster; die App wirkte eingefroren.',
+      'Ein Fenster, das über einem anderen aufgeht, liegt jetzt immer obenauf.'
+    ]
+  },
   {
     nr: '4.0.3', datum: '2026-11-28', titel: 'Tablet und ältere iPhones',
     kurz: [
@@ -12315,25 +12334,6 @@ const PATCHNOTES = [
       'Vermehrungswege, die nur aus der KI-Auskunft stammen, gingen beim Neuladen verloren. Das Eintopfen fiel dann auf den Kopfsteckling zurück.',
       '„Neu in diesem Monat“ zählte immer null.',
       'Tippfehler im Gießcenter: „Ueber“ statt „Über“.'
-    ]
-  },
-  {
-    nr: '3.29.0', datum: '2026-09-26', titel: 'Anzucht, Teil 2',
-    kurz: [
-      'Stecklinge aus mehreren Gruppen kommen zusammen in einen Topf, auch verschiedene Arten. Frei eingetragene Stecklinge lassen sich per Foto bestimmen.'
-    ],
-    besser: [
-      'Eintopfen „Mit anderen Gruppen zusammen“: Stecklinge aus allen Gefäßen in einen Topf. Die Karte erbt von der Hauptpflanze und zeigt „Mit im Topf: …“. Gegossen wird nach der Pflanze, die am längsten ohne Wasser auskommt. Passen die Gießklassen nicht zusammen, sagt es die App vorher.',
-      'Ist eine Pflanze im Mischtopf giftiger als die Hauptpflanze, steht das auf der Karte.',
-      'Im Stammbaum stehen weitere Mütter unter dem Namen, die Nebenmütter nennen den Ableger.',
-      '„Per Foto bestimmen“ für Gruppen ohne Mutter: Art und Sorte übernimmst du einzeln per Tipp. Ohne Schlüssel geht es über Kopieren und Einfügen.',
-      'Jede Gruppe hat „Bearbeiten“: Gefäß, Anzahl, Methode und Start korrigieren, bei Gruppen ohne Mutter auch Art und Sorte. Das schreibt keinen Eintrag in den Verlauf.',
-      'Liegt eine KI-Auskunft zur Art vor, zeigen die Wege genau deren Vorschläge mit Aussicht und Dauer. Neu im Katalog: „Blattsteckling mit Stiel“ für Begonie, Peperomie und Usambaraveilchen.'
-    ],
-    behoben: [
-      'Der Knopf unter „Wohin?“ hieß wie die Wahl darüber. Jetzt nennt er das Gefäß: „In Glas 2 setzen“.',
-      'Die Gefäßliste steht alphabetisch, Glas 2 vor Glas 10.',
-      'Oben stand die Auskunft zur Art, darunter andere, geratene Wege.'
     ]
   }
 ];
@@ -18705,6 +18705,7 @@ function modalAuf(id, ausloeser){
   el.setAttribute('aria-modal', 'true');
   if(d.groesse) el.setAttribute('data-groesse', d.groesse);
 
+  _modalEbene(el);
   _modalSperre();
   _modalFokus(el);
 
@@ -18717,6 +18718,34 @@ function modalAuf(id, ausloeser){
   return true;
 }
 
+/* 4.0.4: Ein Fenster, das über einem anderen aufgeht, liegt obenauf.
+   Sonst gewinnt bei gleicher Ebene das, was im Code später steht, und
+   das neue Fenster liegt unsichtbar darunter (KI-Dienst aus dem
+   Anlegen). Verglichen werden die Behälter direkt unter <body>. */
+function _modalBehaelter(el){
+  let x = el;
+  while(x && x.parentElement && x.parentElement !== document.body) x = x.parentElement;
+  return x;
+}
+function _modalEbene(el){
+  const neu = _modalBehaelter(el);
+  if(!neu || neu.parentElement !== document.body) return;
+  const zahl = k => { const z = parseInt(getComputedStyle(k).zIndex, 10); return isNaN(z) ? 0 : z; };
+  let noetig = 0;
+  MODAL_STAPEL.slice(0, -1).forEach(id => {
+    const u = _modalBehaelter(modalElement(id));
+    if(!u || u === neu) return;
+    const zu = zahl(u), zn = zahl(neu);
+    const spaeter = !!(neu.compareDocumentPosition(u) & Node.DOCUMENT_POSITION_FOLLOWING);
+    if(zn < zu || (zn === zu && spaeter)) noetig = Math.max(noetig, zu + 1);
+  });
+  if(noetig){ neu.style.zIndex = String(noetig); neu.setAttribute('data-ebene-hoch', ''); }
+}
+function _modalEbeneZurueck(el){
+  const k = _modalBehaelter(el);
+  if(k && k.hasAttribute('data-ebene-hoch')){ k.style.zIndex = ''; k.removeAttribute('data-ebene-hoch'); }
+}
+
 /* Nur das DOM-Aufraeumen, ohne Verlauf. */
 function _modalWeg(id){
   const d = MODAL[id];
@@ -18727,6 +18756,7 @@ function _modalWeg(id){
     if(d && typeof d.verbergen === 'function') d.verbergen(el);
     else el.hidden = true;
     el.removeAttribute('aria-modal');
+    _modalEbeneZurueck(el);
   }
   _modalSperre();
   const vorher = _modalVorher[id];

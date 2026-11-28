@@ -4,6 +4,18 @@ Was sich in jeder Fassung getan hat — Funktionen und Bedienung, keine Technik.
 
 ---
 
+## 4.0.4 — 28. November 2026
+**Fußleiste und KI-Dienst**
+
+### Anders
+- Die Fußleiste im Anlegen mit „Zurück“ und „Weiter“ steht fest am unteren Bildschirmrand und scrollt nie mit
+
+### Behoben
+- „API-Schlüssel einfügen“ im Anlegen öffnete den KI-Dienst unsichtbar unter dem Anlegen-Fenster; die App wirkte eingefroren
+- Ein Fenster, das über einem anderen aufgeht, liegt jetzt immer obenauf
+
+---
+
 ## 4.0.3 — 28. November 2026
 **Tablet und ältere iPhones**
 
