@@ -830,6 +830,11 @@ html[data-design="klartext"] .wt-frost{outline-width:2px}
    ist eine Aufgabe; sie bekommt den ganzen Schirm. */
 .sekm{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;
   background:var(--fl-grund);color:var(--schrift)}
+/* 4.0.3: Lage und volle Höhe ausdrücklich (iPad: die Fußleiste im
+   Anlegen saß zu hoch). Die Blätter von unten behalten ihre Höhe. */
+.sekm{top:0;right:0;bottom:0;left:0;height:100%}
+html[data-design] #filter-huelle > #filter-modal.sekm,html[data-design] #iv-huelle > #iv-modal.sekm,
+html[data-design] #heft-huelle > #heft-modal.sekm,html[data-design] #app-dlg-huelle > #app-dlg.sekm{height:auto}
 .sekm-kopf{flex:0 0 auto;display:flex;align-items:center;gap:8px;
   padding:8px var(--rand);background:var(--fl-karte);
   border-bottom:1.5px solid var(--linie-stark)}
@@ -1289,6 +1294,8 @@ html[data-design="klartext"] .ver-k{border-width:2px}
 .al-fenster>.al-fuss,.as-fenster>.as-fuss{flex:0 0 auto;margin-top:0;
   padding:9px var(--rand) calc(9px + env(safe-area-inset-bottom));
   background:var(--fl-karte);border-top:1.5px solid var(--linie-stark)}
+/* 4.0.3: Die Fußleiste im Anlegen wird nach unten gedrückt. */
+#anleg-modal > .al-fuss{margin-top:auto}
 .as-fuss button,.al-fuss button,.ut-fuss button{flex:1;min-height:var(--tap);
   border-radius:var(--r-klein);border:1px solid var(--linie);background:transparent;
   color:var(--schrift);font:inherit;cursor:pointer}
@@ -1500,13 +1507,7 @@ html[data-design="botanisch"] .tabs{background:var(--fl-karte)}
 .tab-z{position:absolute;top:4px;left:calc(50% + 7px);min-width:16px;height:16px;
   border-radius:var(--r-gross);background:var(--terra);color:var(--schrift-invers);font-size:var(--t-xs);line-height:16px;
   padding:0 4px;font-variant-numeric:tabular-nums}
-@media(min-width:760px){
-  .tabs{position:sticky;top:0;bottom:auto;grid-template-columns:repeat(3,auto);
-    justify-content:center;gap:4px;border-top:0;border-bottom:1px solid var(--line);
-    box-shadow:var(--sch-leiste-auf)}
-  .tabs button{flex-direction:row;font-size:var(--t-s);padding:11px 16px}
-  body{padding-bottom:0}
-}
+/* 4.0.3 (F425): Die Leiste sitzt auf jeder Breite fest unten wie am Handy. */
 
 /* ── 4.0-beta.3: Zahnrad, Umschalter und BOTaniker ── */
 header.top{position:relative}
@@ -1583,7 +1584,6 @@ body[data-ansicht="botaniker"] #fab-neu,body[data-ansicht="botaniker"] #fab-filt
 .bot-bilder button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;min-width:0;min-height:0;box-sizing:border-box;
   border-radius:50%;border:0;display:grid;place-items:center;background:var(--ink);color:var(--schrift-invers);font-size:13px;line-height:1;padding:0;cursor:pointer}
 #bot-bilder button{width:22px!important;height:22px!important;min-height:0!important;max-height:22px;padding:0!important}
-@media(min-width:760px){ .bot-eingabe{bottom:0} body[data-ansicht="botaniker"]{padding-bottom:90px} }
 
 /* ── Werkzeuge und Mehr: Akkordion-Blöcke, immer nur einer offen ── */
 .wz,.mh{padding-top:0!important;border-top:0!important}
@@ -1645,6 +1645,7 @@ html[data-design="klartext"] .sich-stempel{align-self:flex-start;
   background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);
   box-shadow:var(--sch-schwebend);cursor:pointer;padding:0}
 #fab-neu svg,#fab-filter svg{width:30px;height:30px}
+#fab-neu svg{width:34px;height:34px}
 #fab-neu:active,#fab-filter:active{transform:scale(.94)}
 #fab-neu[hidden],#fab-filter[hidden]{display:none}
 body.gm-offen #fab-neu,body.gm-offen #fab-filter{display:none}
@@ -2743,7 +2744,7 @@ html[data-design="klartext"] .heute-start{margin-top:var(--a-4)}
 #update-streifen button{font:inherit;font-size:var(--t-s);padding:8px 12px;border-radius:var(--r-klein);
   border:1px solid var(--paper);background:none;color:var(--paper);cursor:pointer}
 #update-streifen button.haupt{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:600}
-@media(min-width:760px){#update-streifen{bottom:var(--a-4);left:auto;right:var(--a-4);max-width:420px}}
+@media(min-width:760px){#update-streifen{left:auto;right:var(--a-4);max-width:420px}}
 
 #f-sorte-hint .sorte-ki,#f-sorte-hint .sorte-merk{display:block}
 #f-sorte-hint .sorte-nimm{display:inline-block;margin-top:4px;min-height:var(--tap)}
@@ -3705,7 +3706,7 @@ html[data-design] .mix-edit .gm-zfrage-btns{margin-top:14px}
 html[data-design="klartext"] .mix-name{font-size:var(--t-l, var(--t-m))}
 html[data-design="klartext"] .mix-edit{border:2px solid var(--schrift)}
 /* ══ Plan 4a-2 (4.0-beta.16): Standardmischungen, Fenster „Bestandteil“ ══ */
-html[data-design] #mix-add .mix-add-box{position:relative;display:flex;flex-direction:column;max-height:calc(100dvh - 44px);
+html[data-design] #mix-add .mix-add-box{position:relative;display:flex;flex-direction:column;max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);
   padding:20px 0 8px;text-align:left}
 html[data-design] #mix-add h3{margin:0 64px 10px 18px;font-size:1.2rem}
 html[data-design] #mix-add-zu{position:absolute;top:10px;right:10px;width:var(--tap);height:var(--tap);border-radius:50%;
@@ -3917,7 +3918,7 @@ html[data-design] #filter-huelle{position:fixed;inset:0;z-index:130;display:flex
   background:var(--schleier)}
 html[data-design] #filter-huelle[hidden]{display:none}
 html[data-design] #filter-huelle > #filter-modal.sekm{position:relative;inset:auto;z-index:auto;width:100%;max-width:640px;
-  max-height:78dvh;border-radius:var(--r-gross) var(--r-gross) 0 0;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.22)}
+  max-height:78vh;max-height:78dvh;border-radius:var(--r-gross) var(--r-gross) 0 0;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.22)}
 html[data-design] #filter-huelle > #filter-modal > .sekm-kopf{border-radius:var(--r-gross) var(--r-gross) 0 0}
 html[data-design] #filter-huelle > #filter-modal > .sekm-rumpf{flex:1 1 auto;min-height:0;padding-top:4px;padding-bottom:16px}
 html[data-design] #filter-modal .filter-unter{margin:10px 4px 6px;font-size:var(--t-s);font-weight:600;color:var(--schrift-2)}
@@ -4004,7 +4005,7 @@ html[data-design] #iv-huelle{position:fixed;inset:0;z-index:130;display:flex;ali
   background:var(--schleier)}
 html[data-design] #iv-huelle[hidden]{display:none}
 html[data-design] #iv-huelle > #iv-modal.sekm{position:relative;inset:auto;z-index:auto;width:100%;max-width:640px;
-  max-height:86dvh;border-radius:var(--r-gross) var(--r-gross) 0 0;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.22)}
+  max-height:86vh;max-height:86dvh;border-radius:var(--r-gross) var(--r-gross) 0 0;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.22)}
 html[data-design] #iv-huelle > #iv-modal > .sekm-kopf{border-radius:var(--r-gross) var(--r-gross) 0 0}
 html[data-design] #iv-huelle > #iv-modal > .sekm-rumpf{flex:1 1 auto;min-height:0;padding-top:4px;padding-bottom:16px}
 /* 4.0-beta.31 (B4a): Pflegeheft */
@@ -4012,7 +4013,7 @@ html[data-design] #heft-huelle{position:fixed;inset:0;z-index:130;display:flex;a
   background:var(--schleier)}
 html[data-design] #heft-huelle[hidden]{display:none}
 html[data-design] #heft-huelle > #heft-modal.sekm{position:relative;inset:auto;z-index:auto;width:100%;max-width:640px;
-  max-height:86dvh;border-radius:var(--r-gross) var(--r-gross) 0 0;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.22)}
+  max-height:86vh;max-height:86dvh;border-radius:var(--r-gross) var(--r-gross) 0 0;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.22)}
 html[data-design] #heft-huelle > #heft-modal > .sekm-kopf{border-radius:var(--r-gross) var(--r-gross) 0 0}
 html[data-design] #heft-huelle > #heft-modal > .sekm-rumpf{flex:1 1 auto;min-height:0;padding-top:4px;padding-bottom:16px}
 html[data-design] #heft-modal #heft-feld{width:100%;box-sizing:border-box;min-height:132px;font:inherit;font-size:var(--t-m);resize:vertical}
@@ -4042,7 +4043,7 @@ html[data-design] #iv-modal .iv-art > .kb-klein{margin:8px 2px 0}
 html[data-design] .gm-ue-pfl-t > i.gm-tagnotiz{font-style:normal;font-weight:600;color:var(--fl-akzent)}
 html[data-design] #gm-inhalt .gm-hinweis.gm-tagnotiz{font-weight:600}
 /* Fenster „Tag setzen“ (#tag-fenster, Kind von <body>) */
-html[data-design] #tag-fenster .tag-box{position:relative;display:flex;flex-direction:column;max-height:calc(100dvh - 44px);
+html[data-design] #tag-fenster .tag-box{position:relative;display:flex;flex-direction:column;max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);
   padding:20px 0 12px;text-align:left}
 html[data-design] #tag-fenster h3{margin:0 64px 8px 18px;font-size:1.2rem}
 html[data-design] #tag-zu{position:absolute;top:10px;right:10px;width:var(--tap);height:var(--tap);border-radius:50%;
@@ -4270,7 +4271,6 @@ html[data-design] .bot-heft-text{margin:0;padding:8px 12px;border-radius:var(--r
 html[data-design] .bot-ok{font-weight:600;color:var(--moss)}
 html[data-design] .bot-rueck p{font-weight:600}
 body[data-ansicht="botaniker"].bot-gespraech-an{padding-bottom:205px}
-@media(min-width:760px){ body[data-ansicht="botaniker"].bot-gespraech-an{padding-bottom:140px} }
 /* 4.0-beta.41 (Etappe 8): fünf Reiter in der Karte, etwas kleiner */
 html[data-design="botanisch"] #karte-rumpf .ktab{font-size:.95rem;flex:1 1 auto}
 /* 4.0-beta.42 (Etappe 9): Anzucht in der Sammlung */
@@ -4336,7 +4336,7 @@ body.erkl-voll .erkl > .erkl-rest[hidden]{display:inline!important}
 html[data-design] #app-dlg-huelle{position:fixed;inset:0;z-index:250;display:flex;align-items:flex-end;justify-content:center;
   background:var(--schleier)}
 html[data-design] #app-dlg-huelle > #app-dlg.sekm{position:relative;inset:auto;z-index:auto;width:100%;max-width:640px;
-  max-height:86dvh;border-radius:var(--r-gross) var(--r-gross) 0 0;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.22)}
+  max-height:86vh;max-height:86dvh;border-radius:var(--r-gross) var(--r-gross) 0 0;overflow:hidden;box-shadow:0 -8px 28px rgba(0,0,0,.22)}
 html[data-design] #app-dlg > .sekm-kopf{border-radius:var(--r-gross) var(--r-gross) 0 0}
 html[data-design] #app-dlg > .sekm-rumpf{flex:1 1 auto;min-height:0;overflow:auto;padding-top:10px;padding-bottom:12px}
 html[data-design] #app-dlg-rumpf > p{margin:0 0 10px;line-height:1.45}
@@ -4367,6 +4367,11 @@ html[data-design] .tour-bl{background:transparent}
 html[data-design] #tour-ring{border:3px solid var(--fl-akzent);
   box-shadow:0 0 0 3px var(--paper),0 0 16px 5px var(--fl-akzent)}
 html[data-design] #tour-karte{box-shadow:0 10px 32px rgba(0,0,0,.38)}
+/* 4.0.3: Die Karte passt immer ins Bild; ein Tipp daneben hebt sie hervor. */
+html[data-design] #tour-karte{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+@keyframes tour-hervor{0%,100%{box-shadow:0 10px 32px rgba(0,0,0,.38)}
+  45%{box-shadow:0 0 0 4px var(--fl-akzent),0 0 22px 6px var(--fl-akzent),0 10px 32px rgba(0,0,0,.38)}}
+html[data-design] #tour-karte.hervor{animation:tour-hervor .5s ease 2}
 /* 4.0-beta.49 (Etappe 20): Übersicht der App Tour als Karten, Schluss mit „Weiter“ */
 html[data-design] .ein-liste > button.tour-z{cursor:pointer}
 html[data-design] .tour-ik{flex:0 0 auto;width:24px;height:24px;display:block;color:var(--schrift-2)}
@@ -11719,14 +11724,16 @@ function pflanzeEntfernen(id){
 <!-- 4.0-beta.26 (G1b, F224): runder Filterknopf über „Anlegen“ -->
 <button id="fab-filter" type="button" aria-label="Filter" aria-haspopup="dialog" aria-controls="filter-modal" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h17l-6.6 7.8v5.6l-3.8 1.9v-7.5z"/></svg><span class="fab-zahl" id="fab-filter-zahl" aria-hidden="true" hidden></span></button>
 <button id="fab-neu" type="button" aria-label="Neue Pflanze anlegen" hidden>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+  <!-- 4.0.3 (F426): großes Plus, der Trieb klein daneben -->
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 21.5v-11"/>
-    <path d="M9.2 21.5h5.6"/>
-    <path d="M12 12.4C12 7.6 9.6 4.6 5.3 4.1c-.4 5 1.9 8.3 6.7 8.3z"/>
-    <path d="M12 16.2c0-3.6 2.2-5.8 5.7-6.1-.1 3.7-2.1 6.1-5.7 6.1z"/>
-    <circle cx="18.6" cy="5.4" r="4.1" fill="var(--moss)" stroke="none"/>
-    <path d="M18.6 3.5v3.8M16.7 5.4h3.8" stroke="currentColor" stroke-width="1.7"/>
+    <path class="fab-plus" d="M10 3.8v14.4M2.8 11h14.4" stroke-width="2.7"/>
+    <g class="fab-trieb" stroke-width="1.5">
+      <path d="M20 21.6v-5.4"/>
+      <path d="M18.3 21.6h3.4"/>
+      <path d="M20 17.6c0-2.4-1.3-3.9-3.5-4.2-.2 2.6 1.1 4.2 3.5 4.2z"/>
+      <path d="M20 19.4c0-1.8 1.1-2.9 2.9-3.1-.1 1.9-1.1 3.1-2.9 3.1z"/>
+    </g>
   </svg>
 </button>
 
@@ -12109,7 +12116,7 @@ const ISSUE_URL  = REPO_URL + '/issues/new';
 
    Die Einträge vor 1.3 sind nachträglich zusammengetragen — die
    frühen Uploads liegen ohne Beschreibung im Verlauf. */
-const FASSUNG = '4.0.2';
+const FASSUNG = '4.0.3';
 /* Unter Mehr stehen nur die letzten zehn Fassungen, alle weiteren im
    CHANGELOG. `sicherung:true` heißt: Diese Fassung löscht alte Daten
    und verlangt vorher eine Sicherung. Der neueste so markierte Eintrag
@@ -12117,6 +12124,30 @@ const FASSUNG = '4.0.2';
    Fassung die Kennung trägt. */
 const CHANGELOG_URL = REPO_URL + '/blob/HEAD/CHANGELOG.md';
 const PATCHNOTES = [
+  {
+    nr: '4.0.3', datum: '2026-11-28', titel: 'Tablet und ältere iPhones',
+    kurz: [
+      'Auf Tablets und breiten Bildschirmen sitzt die Leiste mit Heute, Sammlung und BOTaniker jetzt immer unten, wie am Handy.',
+      'Der Knopf zum Anlegen zeigt ein großes, klares Plus.',
+      'Bei leerer Sammlung führt „Erste Pflanze anlegen“ direkt ins Anlegen. Die Führung dazu steht unter Einstellungen › App Tour.',
+      'Die Karte der Tour bleibt immer ganz im Bild. Tippst du daneben, rückt sie in die Mitte.'
+    ],
+    neu: [
+      'Tour: Ein Tipp neben die Karte holt sie in die Bildmitte und hebt sie hervor; nach dem dritten Tipp endet die Führung.'
+    ],
+    besser: [
+      'Breite Bildschirme: Reiterleiste unten, die Eingabe des BOTanikers sitzt darüber.',
+      'Knopf „Neue Pflanze anlegen“: großes, kräftiges Plus, der Trieb klein daneben.',
+      'Willkommen: „Erste Pflanze anlegen“ öffnet das normale Anlegen, ebenso der Knopf am Ende der Startrunde.',
+      'Die Fußleiste im Anlegen sitzt fest am unteren Rand.'
+    ],
+    behoben: [
+      'Auf dem iPad stand die Reiterleiste mitten im Bild.',
+      'In der Tour lag „Weiter“ bei manchen Schritten außerhalb des Bildes.',
+      'Auf iPhones und iPads mit iOS vor 16.4 fiel ein Teil der App aus, die Suche in der Artenbibliothek fand dann nichts.',
+      'Auf iOS vor 15.4 hatten einige Fenster keine Höhengrenze.'
+    ]
+  },
   {
     nr: '4.0.2', datum: '2026-11-17', titel: 'Ein Abstand ohne Winter',
     kurz: [
@@ -12303,19 +12334,6 @@ const PATCHNOTES = [
       'Der Knopf unter „Wohin?“ hieß wie die Wahl darüber. Jetzt nennt er das Gefäß: „In Glas 2 setzen“.',
       'Die Gefäßliste steht alphabetisch, Glas 2 vor Glas 10.',
       'Oben stand die Auskunft zur Art, darunter andere, geratene Wege.'
-    ]
-  },
-  {
-    nr: '3.28.1', datum: '2026-09-23', titel: 'Gießhinweise im Winter',
-    kurz: [
-      'Im Winter zeigt der Gießhinweis wieder, was zur Pflanze passt: Bromelien werden im Trichter gegossen, Kakteen und Sukkulenten gewogen.'
-    ],
-    besser: [
-      'Trichterbromelien, Kakteen, Blattsukkulenten, Knollenspeicher, Rindenepiphyten, Sumpfpflanzen, Kannenpflanzen und Knollen mit Trockenruhe haben einen eigenen Wintersatz.'
-    ],
-    behoben: [
-      'Seit Herbstbeginn stand bei vielen Pflanzen der allgemeine Wintersatz „tiefer prüfen“, auch bei Bromelien und Kakteen.',
-      'Ein Fenster, das sofort wieder zugeht, zieht den Fokus nicht mehr nachträglich in seinen versteckten Titel.'
     ]
   }
 ];
@@ -24317,7 +24335,9 @@ function botWarnungHTML(bot){
    Streifen zaehlen nur die Stichworte davor. */
 function kurzFehlt(t){
   let x = String(t || '').replace(/\s+/g, ' ').trim();
-  const satz = x.split(/(?<=[.;])\s/)[0] || x;
+  /* 4.0.3: ohne Rückwärtssuche (vor iOS 16.4 fiel sonst der ganze Skriptteil aus) */
+  const m = x.match(/^.*?[.;](?=\s)/);
+  const satz = m ? m[0] : x;
   x = satz.replace(/[.;]\s*$/, '');
   if(x.length > 96) x = x.slice(0, 93).replace(/[ ,]+$/, '') + '…';
   return x;
@@ -28154,13 +28174,13 @@ function erststartZeigen(){
   if(!leer) return;
   box.innerHTML = `<div class="start">
     <h3>Willkommen</h3>
-    <p>Deine Sammlung ist noch leer. Leg die erste Pflanze an; auf Wunsch zeigt dir die App jede Stufe.</p>
+    <p>Deine Sammlung ist noch leer. Leg die erste Pflanze an.</p>
     <div class="tools">
-      <button class="haupt" data-do="start-tour">Erste Pflanze geführt anlegen</button>
+      <button class="haupt" data-do="start-anlegen">Erste Pflanze anlegen</button>
       <button data-do="start-runde">Tour ansehen</button>
     </div>
     <p class="start-fuss"><button class="linkbtn" data-do="start-import">Sicherung laden</button></p>
-    <p class="start-fuss">Beides findest du jederzeit unter Einstellungen › App Tour wieder.
+    <p class="start-fuss">Die Tour und die Führung durchs Anlegen findest du jederzeit unter Einstellungen › App Tour.
        Alles bleibt auf diesem Gerät, lade früh eine Sicherung herunter.</p>
   </div>`;
 }
@@ -28170,8 +28190,10 @@ document.addEventListener('click', e=>{
     if(typeof tourStart === 'function') tourStart('runde');
     return;
   }
-  if(b.dataset.do === 'start-tour'){
-    if(typeof tourStart === 'function') tourStart('einricht');
+  /* 4.0.3 (F428): Der Hauptknopf öffnet das normale Anlegen; die Führung
+     bleibt als Kapitel in der App Tour. */
+  if(b.dataset.do === 'start-anlegen'){
+    if(typeof alStart === 'function') alStart();
     return;
   }
   if(b.dataset.do === 'start-import'){
@@ -32645,7 +32667,7 @@ const TOUR_KAPITEL = {
           ? 'Leg jetzt deine erste Pflanze an, auf Wunsch Schritt für Schritt. ' + tourMehrSatz()
           : tourMehrSatz(),
         extra: ()=>tourSammlungLeer()
-          ? {text:'Erste Pflanze geführt anlegen', tun:()=>tourStart('einricht')} : null,
+          ? {text:'Erste Pflanze anlegen', tun:()=>{ if(typeof alStart === 'function') alStart(); }} : null,
         warte: 320 }
     ]
   },
@@ -33147,7 +33169,27 @@ function tourZiel(schritt){
   return el;
 }
 
+/* 4.0.3: Die Karte bleibt immer ganz im Bild. Die Lage neben dem Ziel
+   rechnet tourMalenRoh; liegt das Ziel außerhalb oder ist der Platz zu
+   knapp, schiebt diese Hülle die Karte zurück ins Bild. Nach einem Tipp
+   auf die gesperrte Fläche (`mitte`) steht sie in der Bildmitte. */
 function tourMalen(){
+  tourMalenRoh();
+  if(!tourLauf) return;
+  const karte = document.getElementById('tour-karte'); if(!karte) return;
+  const pfeil = document.getElementById('tour-pfeil');
+  const H = window.innerHeight, rand = 12;
+  const hoehe = Math.min(karte.offsetHeight || 190, Math.max(0, H - 2 * rand));
+  let top;
+  if(tourLauf.mitte){ top = (H - hoehe) / 2; if(pfeil) pfeil.hidden = true; }
+  else if(karte.style.top && karte.style.top !== 'auto') top = parseFloat(karte.style.top) || 0;
+  else top = H - 14 - hoehe;
+  const fest = Math.max(rand, Math.min(top, H - rand - hoehe));
+  if(Math.abs(fest - top) > 1 && pfeil) pfeil.hidden = true;
+  karte.style.bottom = 'auto';
+  karte.style.top = Math.round(fest) + 'px';
+}
+function tourMalenRoh(){
   if(!tourLauf) return;
   const box = document.getElementById('tour'); if(!box) return;
   const s = tourLauf.schritte[tourLauf.i];
@@ -33293,6 +33335,7 @@ function tourGehe(i, richtung){
   if(i >= tourLauf.schritte.length){ tourFertig(); return; }
   if(i < 0) i = 0;
   tourLauf.i = i;
+  tourLauf.tipps = 0; tourLauf.mitte = false;
   if(i > tourLauf.max) tourLauf.max = i;
   const s = tourLauf.schritte[i];
   /* `vor` wechselt bei der Runde die Ansicht. Der Wrapper um
@@ -33449,6 +33492,22 @@ function tourAbbruch(){
   };
   if(zu)  zu.onclick  = wegMitHinweis;
   if(sk)  sk.onclick  = wegMitHinweis;
+  /* 4.0.3: Ein Tipp auf die gesperrte Fläche holt die Karte in die
+     Bildmitte und hebt sie hervor; der dritte Tipp beendet die Führung.
+     Die Zuhörer sitzen direkt an den Flächen, damit iOS den Tipp meldet. */
+  const gesperrtTipp = ()=>{
+    if(!tourLauf) return;
+    tourLauf.tipps = (tourLauf.tipps || 0) + 1;
+    if(tourLauf.tipps >= 3){ wegMitHinweis(); return; }
+    tourLauf.mitte = true;
+    tourMalen();
+    const k = document.getElementById('tour-karte');
+    if(k){
+      k.classList.remove('hervor'); void k.offsetWidth; k.classList.add('hervor');
+      setTimeout(()=>k.classList.remove('hervor'), 1000);
+    }
+  };
+  document.querySelectorAll('#tour .tour-bl, #tour-deckel').forEach(n => n.addEventListener('click', gesperrtTipp));
   const ex = document.getElementById('tour-extra');
   if(ex) ex.onclick = ()=>{
     const x = tourLauf && tourLauf.extra;

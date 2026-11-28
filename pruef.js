@@ -192,7 +192,7 @@ setTimeout(async () => {
   pruef('Zweitschlüssel geschrieben',
     w.localStorage.getItem('gk-design') === 'botanisch',
     w.localStorage.getItem('gk-design'));
-  pruef('FASSUNG 4.0.2', w.__T('FASSUNG') === '4.0.2', w.__T('FASSUNG'));
+  pruef('FASSUNG 4.0.3', w.__T('FASSUNG') === '4.0.3', w.__T('FASSUNG'));
   pruef('Drei Umschaltknöpfe', d.querySelectorAll('[data-design-go]').length === 3);
   pruef('Botanisch ist gedrückt',
     d.querySelector('[data-design-go="botanisch"]').getAttribute('aria-pressed') === 'true');
@@ -1608,7 +1608,7 @@ setTimeout(async () => {
     const es = d.getElementById('erststart');
     if(!es.hidden){
       pruef('Leerstart bietet die Runde', !!es.querySelector('[data-do="start-runde"]'));
-      pruef('und die Ersteinrichtung', !!es.querySelector('[data-do="start-tour"]'));
+      pruef('4.0.3: und das Anlegen', !!es.querySelector('[data-do="start-anlegen"]') && !es.querySelector('[data-do="start-tour"]'));
       pruef('und nennt den R\u00fcckweg', hinweisAuf(es));
     }
 
@@ -4664,7 +4664,7 @@ setTimeout(async () => {
   {
     const n = w.__T("JSON.stringify(PATCHNOTES[0])");
     const e0 = JSON.parse(n);
-    pruef('Der oberste Eintrag ist 4.0.2', e0.nr === '4.0.2', e0.nr);
+    pruef('Der oberste Eintrag ist 4.0.3', e0.nr === '4.0.3', e0.nr);
     pruef('Und traegt eine Kurzfassung',
       Array.isArray(e0.kurz) && e0.kurz.length > 0 && e0.kurz.length <= 5,
       e0.kurz && e0.kurz.length);
@@ -6353,8 +6353,8 @@ setTimeout(async () => {
     pruef('3.31.0: Der Download startet mit dem Sicherungsnamen', geladen === 'pflanzen-sicherung.json', String(geladen));
     pruef('3.31.0: Nach dem Download ist das Fenster zu', T(`modalOffen('sich-pflicht')`) === false);
     pruef('3.31.0: Nach dem Download ist bereinigt', T(`'edits' in S`) === false && T('S.bereinigtFassung') === '3.31.0');
-    pruef('3.31.0/4.0.1: Danach nennt „Neu in Fassung“ die 4.0.2, nicht 3.31.0', T(`modalOffen('neu-modal')`) === true
-      && d.getElementById('neu-titel').textContent === 'Neu in Fassung 4.0.2', d.getElementById('neu-titel').textContent);
+    pruef('3.31.0/4.0.1: Danach nennt „Neu in Fassung“ die 4.0.3, nicht 3.31.0', T(`modalOffen('neu-modal')`) === true
+      && d.getElementById('neu-titel').textContent === 'Neu in Fassung 4.0.3', d.getElementById('neu-titel').textContent);
     if(T(`modalOffen('neu-modal')`)){ T(`modalZu('neu-modal')`); await tick(); }
     pruef('3.31.0: Ein zweiter Start zeigt kein Fenster', T(`sicherungPflichtZeigen()`) === false);
     zurueck(); T('render()');
@@ -7162,8 +7162,8 @@ setTimeout(async () => {
     if(T(`modalOffen('neu-modal')`)){ T(`modalZu('neu-modal')`); await tick(); }
     T(`S.fassungGesehen = '3.31.0'; _sichPflichtFrei = true; fassungPruefen();`);
     await tick();
-    pruef('4.0.1: „Neu in Fassung“ nennt 4.0.2, nicht 3.31.0', T(`modalOffen('neu-modal')`) === true
-      && d.getElementById('neu-titel').textContent === 'Neu in Fassung 4.0.2', d.getElementById('neu-titel').textContent);
+    pruef('4.0.1: „Neu in Fassung“ nennt 4.0.3, nicht 3.31.0', T(`modalOffen('neu-modal')`) === true
+      && d.getElementById('neu-titel').textContent === 'Neu in Fassung 4.0.3', d.getElementById('neu-titel').textContent);
     if(T(`modalOffen('neu-modal')`)){ T(`modalZu('neu-modal')`); await tick(); await tick(); }
     pruef('beta.1: Die Fassung gilt danach als gesehen', T('S.fassungGesehen') === T('FASSUNG'), T('S.fassungGesehen'));
 
@@ -7178,7 +7178,7 @@ setTimeout(async () => {
 
     /* Sicherungsdatei (F40) */
     pruef('4.0.0: Die Sicherungsdatei heißt pflanzen-sicherung.json', T('sicherungDatei().name') === 'pflanzen-sicherung.json', T('sicherungDatei().name'));
-    pruef('4.0.1: Die Sicherung trägt die Fassung', JSON.parse(T('sicherungInhalt()')).__fassung === '4.0.2');
+    pruef('4.0.1: Die Sicherung trägt die Fassung', JSON.parse(T('sicherungInhalt()')).__fassung === '4.0.3');
 
     /* sw.js mit Attrappen: die echte App löscht jeden fremden Zwischenspeicher */
     const vm = require('vm');
@@ -7193,7 +7193,7 @@ setTimeout(async () => {
     let warten = null;
     ereignisse.activate({waitUntil:p => { warten = p; }});
     await warten;
-    pruef('4.0.1: sw.js steht auf v133', SW_JETZT === 'greenkeeperai-v133', SW_JETZT);
+    pruef('4.0.1: sw.js steht auf v134', SW_JETZT === 'greenkeeperai-v134', SW_JETZT);
     pruef('4.0.0: sw.js löscht den alten Stand der echten App', geloescht.indexOf('greenkeeperai-v127') > -1, geloescht.join(','));
     pruef('4.0.0: sw.js löscht auch Beta-Stände und fremde Speicher', geloescht.indexOf('greenkeeperai-beta-0') > -1 && geloescht.indexOf('anderes') > -1, geloescht.join(','));
     pruef('4.0.0: sw.js behält den eigenen Stand', geloescht.indexOf(SW_JETZT) === -1 && geloescht.length === 3, geloescht.join(','));
@@ -14037,15 +14037,19 @@ pruef('beta.20: Der Kopierweg fragt weiter Topfart und Abzugsloch', /TOPFART:/.t
         html.indexOf('html[data-design] .tour-bl{background:transparent}') !== -1 && /html\[data-design\] #tour-ring\{border:3px solid var\(--fl-akzent\)/.test(html));
       zu(); await warte(60);
 
-      /* Schluss der Runde: bei leerer Sammlung „Erste Pflanze geführt anlegen“ */
+      /* Schluss der Runde: bei leerer Sammlung „Erste Pflanze anlegen“ (4.0.3, F428) */
       const altE = T(`JSON.stringify(S.eigene)`);
       T(`S.eigene = []; sichern(); render(); 1`);
       T(`tourStart('runde'); tourGehe(6, 1); 1`); await warte(600);
       const ex = d.getElementById('tour-extra');
-      pruef('beta.48 (17): Schluss der Runde bietet bei leerer Sammlung „Erste Pflanze geführt anlegen“ und „Fertig“',
-        !ex.hidden && ex.textContent === 'Erste Pflanze geführt anlegen' && d.getElementById('tour-weiter').textContent === 'Fertig', ex.textContent);
+      pruef('4.0.3: Schluss der Runde bietet bei leerer Sammlung „Erste Pflanze anlegen“ und „Fertig“',
+        !ex.hidden && ex.textContent === 'Erste Pflanze anlegen' && d.getElementById('tour-weiter').textContent === 'Fertig', ex.textContent);
       ex.click(); await warte(1100);
-      pruef('beta.48 (17): Der Knopf startet das geführte Anlegen', T(`tourLauf && tourLauf.key`) === 'einricht', T(`tourLauf && tourLauf.key`));
+      pruef('4.0.3: Der Knopf öffnet das normale Anlegen, ohne Führung', !T(`tourLauf`) && T(`modalOffen('anleg-modal')`) === true, String(T(`tourLauf && tourLauf.key`)));
+      zu(); await warte(60);
+      /* Die Führung bleibt als Kapitel der App Tour */
+      T(`tourStart('einricht'); 1`); await warte(1100);
+      pruef('beta.48 (17): Das Kapitel startet das geführte Anlegen', T(`tourLauf && tourLauf.key`) === 'einricht', T(`tourLauf && tourLauf.key`));
       T(`tourGehe(1, 1); 1`); await warte(600);
       pruef('beta.48 (17): Das geführte Anlegen öffnet das Formular selbst', T(`modalOffen('anleg-modal') && alStufe === 1`) === true);
       T(`tourGehe(4, 1); 1`); await warte(600);
@@ -14070,9 +14074,12 @@ pruef('beta.20: Der Kopierweg fragt weiter Topfart und Abzugsloch', /TOPFART:/.t
       T(`erststartZeigen(); 1`);
       T(`S.eigene = []; sichern(); render(); 1`);
       const es = d.getElementById('erststart');
-      pruef('beta.48 (17): Leerstart zeigt „Erste Pflanze geführt anlegen“ und „Tour ansehen“',
-        /Erste Pflanze geführt anlegen/.test((es.querySelector('[data-do="start-tour"]') || {}).textContent || '')
-        && /Tour ansehen/.test((es.querySelector('[data-do="start-runde"]') || {}).textContent || '') && !es.querySelector('[data-do="start-anlegen"]'));
+      pruef('4.0.3: Leerstart zeigt „Erste Pflanze anlegen“ und „Tour ansehen“',
+        /^Erste Pflanze anlegen$/.test((es.querySelector('[data-do="start-anlegen"]') || {}).textContent || '')
+        && /Tour ansehen/.test((es.querySelector('[data-do="start-runde"]') || {}).textContent || '') && !es.querySelector('[data-do="start-tour"]'));
+      es.querySelector('[data-do="start-anlegen"]').click(); await warte(400);
+      pruef('4.0.3: „Erste Pflanze anlegen“ öffnet das normale Anlegen', !T(`tourLauf`) && T(`modalOffen('anleg-modal')`) === true);
+      zu(); await warte(60);
       T(`S.eigene = JSON.parse(${JSON.stringify(altE)}); sichern(); render(); 1`);
       T(`S.startGesehen = iso(HEUTE); S.angebot40 = null; S.rundeAngeboten = iso(HEUTE); S.tutorial.aus = false; rundeAngebotZeichnen(); 1`);
       pruef('beta.48 (17): Altbestand bekommt „Neu in 4.0“, auch wenn die alte Runde weggetippt war',
@@ -14672,12 +14679,12 @@ pruef('beta.20: Der Kopierweg fragt weiter Topfart und Abzugsloch', /TOPFART:/.t
       pruef('4.0.0 Launch: Das Design kommt aus dem gespeicherten Stand', alt.design === 'botanisch' && TL(`S.design`) === 'botanisch'
         && dL.documentElement.getAttribute('data-design') === 'botanisch', dL.documentElement.getAttribute('data-design'));
       pruef('4.0.0 Launch: Kein Pflichtfenster zur Sicherung', TL(`modalOffen('sich-pflicht')`) === false && TL(`sicherungPflichtOffen()`) === false);
-      pruef('4.0.0 Launch: Das Fenster „Neu in Fassung 4.0.2“ erscheint',
-        TL(`modalOffen('neu-modal')`) === true && dL.getElementById('neu-titel').textContent === 'Neu in Fassung 4.0.2'
-        && dL.querySelectorAll('#neu-inhalt li').length === 5, dL.getElementById('neu-titel').textContent);
+      pruef('4.0.0 Launch: Das Fenster „Neu in Fassung 4.0.3“ erscheint',
+        TL(`modalOffen('neu-modal')`) === true && dL.getElementById('neu-titel').textContent === 'Neu in Fassung 4.0.3'
+        && dL.querySelectorAll('#neu-inhalt li').length === 4, dL.getElementById('neu-titel').textContent);
       const roh = wL.localStorage.getItem('pflanzenglossar-start') || '';
-      pruef('4.0.0 Launch: Gespeichert wird unter dem echten Schlüssel, mit Fassung 4.0.2',
-        JSON.parse(roh).fassungGesehen === '4.0.2' && JSON.parse(roh).eigene.length === 17);
+      pruef('4.0.0 Launch: Gespeichert wird unter dem echten Schlüssel, mit Fassung 4.0.3',
+        JSON.parse(roh).fassungGesehen === '4.0.3' && JSON.parse(roh).eigene.length === 17);
       pruef('4.0.0 Launch: Der Speicher trägt keine Daten der entfernten Teile mehr',
         !/"(tasks|wish|zustand|rundgang|kartei|raumAktiv|grundrissWunsch|moebel|kacheln|kanten|dueng|duengLangzeit|bereiche)":/.test(roh),
         (roh.match(/"(tasks|wish|zustand|rundgang|kartei|raumAktiv|grundrissWunsch|moebel|kacheln|kanten|dueng|duengLangzeit|bereiche)":/g) || []).join(' '));

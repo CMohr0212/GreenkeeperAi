@@ -5,7 +5,7 @@
    nächsten Öffnen die neue Fassung.
    ══════════════════════════════════════════════════════════════ */
 
-const VERSION = 'greenkeeperai-v133';
+const VERSION = 'greenkeeperai-v134';
 const DATEIEN = [
   './',
   './index.html',

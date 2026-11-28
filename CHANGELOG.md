@@ -4,6 +4,27 @@ Was sich in jeder Fassung getan hat — Funktionen und Bedienung, keine Technik.
 
 ---
 
+## 4.0.3 — 28. November 2026
+**Tablet und ältere iPhones**
+
+### Neu
+- Tour: Ein Tipp neben die Karte holt sie in die Bildmitte und hebt sie hervor; nach dem dritten Tipp endet die Führung
+
+### Anders
+- Auf Tablets und breiten Bildschirmen sitzt die Leiste mit Heute, Sammlung und BOTaniker unten wie am Handy; die Eingabe des BOTanikers sitzt darüber
+- Der Knopf „Neue Pflanze anlegen“ zeigt ein großes, kräftiges Plus, der Trieb steht klein daneben
+- Willkommen bei leerer Sammlung: „Erste Pflanze anlegen“ öffnet das normale Anlegen, ebenso der Knopf am Ende der Startrunde. Die Führung durchs Anlegen bleibt als Kapitel unter Einstellungen › App Tour
+- Die Karte der Tour bleibt immer ganz im Bild
+- Die Fußleiste im Anlegen sitzt fest am unteren Rand
+
+### Behoben
+- Auf dem iPad stand die Reiterleiste mitten im Bild
+- In der Tour lag „Weiter“ bei manchen Schritten außerhalb des Bildes
+- Auf iPhones und iPads mit iOS vor 16.4 fiel ein Teil der App aus; die Suche in der Artenbibliothek fand dann nichts
+- Auf iOS vor 15.4 hatten einige Fenster keine Höhengrenze
+
+---
+
 ## 4.0.2 — 17. November 2026
 **Ein Abstand ohne Winter**
 
